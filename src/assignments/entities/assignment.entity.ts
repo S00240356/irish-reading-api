@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Sentence } from '../../sentences/entities/sentence.entity.js';
 
 @Entity()
 export class Assignment {
@@ -12,4 +13,8 @@ export class Assignment {
 
     @Column()
     createdDate: Date;
+
+    @OneToMany(() => Sentence, 
+    (sentence) => sentence.assignment)
+    sentences: Sentence[];
 }

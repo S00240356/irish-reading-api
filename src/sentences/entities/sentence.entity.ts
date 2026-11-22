@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Assignment } from '../../assignments/entities/assignment.entity.js';
 
 @Entity()
 export class Sentence{
@@ -7,4 +8,7 @@ export class Sentence{
   
     @Column()
     text: string;
+
+    @ManyToOne(() => Assignment, (assignment) => assignment.sentences)
+    assignment: Assignment;
 }
