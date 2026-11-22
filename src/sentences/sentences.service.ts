@@ -4,17 +4,32 @@ import { UpdateSentenceDto } from './dto/update-sentence.dto.js';
 import { Repository } from 'typeorm';
 import { Sentence } from './entities/sentence.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
+import { Assignment } from '../assignments/entities/assignment.entity.js';
 
 @Injectable()
 export class SentencesService {
   constructor(
     @InjectRepository(Sentence)
-    private readonly sentencesRepository: Repository<Sentence>
+    private readonly sentencesRepository: Repository<Sentence>,
+    @InjectRepository(Assignment)
+    private readonly assignmentRepository: Repository<Assignment>
   ) {}
 
-  create(createSentenceDto: CreateSentenceDto) {
-    const sentence = this.sentencesRepository.create(createSentenceDto);
-    return this.sentencesRepository.save(sentence);
+  async create(createSentenceDto: CreateSentenceDto) {
+    // Find the assignment by ID
+    const assignment = await 
+    this.assignmentRepository.findOne(
+      { where: { id: createSentenceDto.assignmentId } 
+    });
+    // Check if the assignment exists
+    if (!assignment) {
+      throw new Error(`Assignment with id ${createSentenceDto.assignmentId} not found`);
+    }
+    // Create a new sentence and associate it with the assignment
+    const sentence = this.sentencesRepository.create(
+      {text:createSentenceDto.text, assignment: assignment});
+    
+      return this.sentencesRepository.save(sentence);
   }
 
   findAll() {

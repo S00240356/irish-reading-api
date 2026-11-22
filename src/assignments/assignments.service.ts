@@ -1,26 +1,38 @@
 import { Injectable } from '@nestjs/common';
 import { CreateAssignmentDto } from './dto/create-assignment.dto.js';
 import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
-
+import { Repository } from 'typeorm';
+import { Assignment } from './entities/assignment.entity.js';
+import { InjectRepository } from '@nestjs/typeorm';
+  
 @Injectable()
 export class AssignmentsService {
+  constructor(
+    @InjectRepository(Assignment)
+    private assignmentRepository: Repository<Assignment>,
+  ) {}
+
   create(createAssignmentDto: CreateAssignmentDto) {
-    return 'This action adds a new assignment';
+    const assignment = 
+    this.assignmentRepository.create({...createAssignmentDto,
+      createdDate: new Date()
+    });
+    return this.assignmentRepository.save(assignment);
   }
 
   findAll() {
-    return `This action returns all assignments`;
+    return this.assignmentRepository.find();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} assignment`;
+    return this.assignmentRepository.findOne({ where: { id } });
   }
 
   update(id: number, updateAssignmentDto: UpdateAssignmentDto) {
-    return `This action updates a #${id} assignment`;
+    return this.assignmentRepository.update(id, updateAssignmentDto);
   }
 
   remove(id: number) {
-    return `This action removes a #${id} assignment`;
+    return this.assignmentRepository.delete(id);
   }
 }
