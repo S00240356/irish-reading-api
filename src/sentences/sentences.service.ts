@@ -47,4 +47,14 @@ export class SentencesService {
   remove(id: number) {
     return `This action removes a #${id} sentence`;
   }
+
+  async findByAssignmentId(assignmentId: number) {
+    const assignment = await this.assignmentRepository.findOne({ 
+      where: { id: assignmentId } });
+    if (!assignment) {
+      throw new Error(`Assignment with id ${assignmentId} not found`);
+    }
+    return this.sentencesRepository.find({ 
+      where: { assignment: { id: assignmentId } } });
+  }
 }
