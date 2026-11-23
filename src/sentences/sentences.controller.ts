@@ -17,6 +17,11 @@ export class SentencesController {
     return this.sentencesService.findAll();
   }
 
+  @Get('assignment/:assignmentId')
+  findByAssignmentId(@Param('assignmentId') assignmentId: string) {
+    return this.sentencesService.findByAssignmentId(+assignmentId);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.sentencesService.findOne(+id);
@@ -31,4 +36,6 @@ export class SentencesController {
   remove(@Param('id') id: string) {
     return this.sentencesService.remove(+id);
   }
+
+
 }
