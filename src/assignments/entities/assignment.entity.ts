@@ -14,4 +14,11 @@ export class Assignment {
     @Column()
     createdDate: Date;
 
+    @Column({ nullable: true })
+    week: string;
+
+    @Column({ nullable: true })
+    day: string;
+
+
 }
