@@ -4,6 +4,7 @@ import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
 import { Repository } from 'typeorm';
 import { Assignment } from './entities/assignment.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
+import { BadRequestException } from '@nestjs/common';
   
 @Injectable()
 export class AssignmentsService {
@@ -12,7 +13,18 @@ export class AssignmentsService {
     private assignmentRepository: Repository<Assignment>,
   ) {}
 
-  create(createAssignmentDto: CreateAssignmentDto) {
+  async create(createAssignmentDto: CreateAssignmentDto) {
+    const existingAssignment = 
+    await this.assignmentRepository.findOne({ 
+      where: { 
+        week: createAssignmentDto.week,
+        day: createAssignmentDto.day
+      } });
+    if (existingAssignment) {
+      throw new BadRequestException(
+        `Assignment already exists for ${createAssignmentDto.week} ${createAssignmentDto.day}`
+      );
+    }
     const assignment = 
     this.assignmentRepository.create({...createAssignmentDto,
       createdDate: new Date()
